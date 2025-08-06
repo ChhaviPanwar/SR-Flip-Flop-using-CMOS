@@ -1,0 +1,24 @@
+* C:\Users\HP\Documents\SR_flipflop.asc
+M1 qnot q 0 N011 NMOS l=180n w=180n
+M2 qnot S N014 N012 NMOS l=180n w=180n
+M3 N014 clk 0 N016 NMOS l=180n w=180n
+M4 q qnot 0 N013 NMOS l=180n w=180n
+M5 q R N015 N010 NMOS l=180n w=180n
+M6 N015 clk 0 N017 NMOS l=180n w=180n
+M7 N001 R N006 N002 PMOS l=180n w=180n
+M8 N001 clk N006 N003 PMOS l=180n w=180n
+M9 N006 qnot q N008 PMOS l=180n w=180n
+M10 N001 S N007 N005 PMOS l=180n w=180n
+M11 N001 clk N007 N004 PMOS l=180n w=180n
+M12 N007 q qnot N009 PMOS l=180n w=180n
+Vdd N001 0 5
+V§R R 0 PULSE(0 5 0.5n 1n 1n 4m 8m)
+V§Ck clk 0 PULSE(0 5 0.5n 1n 1n 16m 32m)
+V§S S 0 PULSE(0 5 0.5n 1n 1n 8m 16m)
+.model NMOS NMOS
+.model PMOS PMOS
+.lib C:\Users\HP\AppData\Local\LTspice\lib\cmp\standard.mos
+.tran 16m
+* ANSH SINGH EC/40
+.backanno
+.end
